@@ -33,3 +33,5 @@ Skip the script and CSV—open **`Window` → `Media Browser`** *(not `File` →
 * **CSV imported nothing:** Make sure **`Match using clip start and end Timecode`** is **unchecked**.
 * **Folder picker hidden:** Check your Windows taskbar; it can open behind Explorer.
 * **Empty Metadata panel:** Resolve hides varying fields when multiple clips are selected—click one clip and switch Metadata view to **`Shot & Scene`**.
+
+*Built with AI assistance (Google Antigravity) and tested on live Panasonic AG-HPX173 (Series E P2) footage in DaVinci Resolve Studio 21. Licensed under MIT.*
