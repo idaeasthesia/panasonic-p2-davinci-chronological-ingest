@@ -1,0 +1,35 @@
+# Panasonic AG-HPX173 (P2) → DaVinci Resolve Ingest Tool
+
+Zero-install Windows 10/11 utility that syncs P2 `.MXF` capture dates and restores camera `HPX####` clip names in DaVinci Resolve (no Python required).
+
+## Setup Rules
+
+* **Keep files together:** Extract `Sync_P2_for_DaVinci.bat` and `p2_davinci_ingest_sync.ps1` into the **same folder**.
+* **Keep P2 cards intact:** Each card must stay in its own folder with `CONTENTS` + `LASTCLIP.TXT`. Never merge two `CONTENTS` folders or pull loose `.MXF` files from `CONTENTS\VIDEO\`.
+* **Windows SmartScreen:** On first run, click **More info → Run anyway** (or right-click both files → **Properties → Unblock**).
+
+## DaVinci Resolve Workflow
+
+1. **Run Sync Script:** Double-click `Sync_P2_for_DaVinci.bat` and select your card folder (or a parent folder with multiple cards), or drag-and-drop card folders onto the `.bat` file. Wait for `[SUCCESS]`, then press any key. *(Generates `davinci_metadata_import.csv` in each card folder.)*
+2. **Import Media:** Drag each card folder from **Media Storage** into your **Media Pool**.
+3. **Import Metadata CSV:** Open the bin → **`File` → `Import Metadata To` → `Media Pool...`** → select `davinci_metadata_import.csv`:
+   * **Check:** `Match using filename`, `Ignore file extensions when matching`, `Import additional metadata fields as custom metadata`
+   * **UNCHECK:** `Match using clip start and end Timecode` *(Critical)*, `Match using Reel Name`, `New name using source file path`
+   * **Merge Option:** `Only update metadata items with entries in the source file` → click **`Ok`**
+4. **Sort Chronologically:** Set Media Pool **Sort** to **`Shot` (Ascending)** *(recommended—survives cloud/zip transfers)* or **`Date Modified` (Ascending)**.
+5. **Show `HPX####` Names:** Select all clips (**`Ctrl + A`**) → right-click → **`Clip Attributes`** → **`Name`** tab → type **`%{Shot}`** in `Clip Name` → click **`OK`**. *(Revert anytime with `%{File Name}`.)*
+
+## Optional: Right-Click "Send To" Shortcut
+
+Right-click `Sync_P2_for_DaVinci.bat` → **Create shortcut**. Press **`Win + R`**, run **`shell:sendto`**, and move the **shortcut** (not the `.bat` itself) into that folder. You can then right-click any card folder → **Send to → Sync_P2_for_DaVinci**.
+
+## Adobe Premiere Pro Users
+
+Skip the script and CSV—open **`Window` → `Media Browser`** *(not `File` → `Import`)*, navigate to each card folder, select all clips → right-click → **`Import`**, and sort by **`Name`** or **`Media Created`**.
+
+## Quick Troubleshooting
+
+* **Clips renamed to `hot`:** Missing curly braces—use **`%{Shot}`**, not `%Shot`.
+* **CSV imported nothing:** Make sure **`Match using clip start and end Timecode`** is **unchecked**.
+* **Folder picker hidden:** Check your Windows taskbar; it can open behind Explorer.
+* **Empty Metadata panel:** Resolve hides varying fields when multiple clips are selected—click one clip and switch Metadata view to **`Shot & Scene`**.
