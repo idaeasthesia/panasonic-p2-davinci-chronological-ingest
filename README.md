@@ -6,6 +6,8 @@ Zero-install Windows 10/11 utility that syncs P2 `.MXF` capture dates and restor
 
 **[Full Printable SOP & Premiere Pro Guide (Google Doc)](https://docs.google.com/document/d/1LUi1mCmVf0tU_9PrBjT0hI3eTU8p7A64mLmUfkZgIpE/edit?usp=sharing)** — includes in-camera `TYPE 2` setup, DaVinci Resolve CSV settings, and Premiere Pro Media Browser steps.
 
+NOTE: YOUR CAMERA NEEDS TO HAVE THE SETUP PREREQUISITES OUTLINED IN THE GOOGLE DOC ABOVE BEFORE RUNNING THE SCRIPT FOR IT TO WORK.
+
 ## Setup Rules
 
 * **Keep files together:** Extract `Sync_P2_for_DaVinci.bat` and `p2_davinci_ingest_sync.ps1` into the **same folder**.
