@@ -2,6 +2,8 @@
 
 Zero-install Windows 10/11 utility that syncs P2 `.MXF` capture dates and restores camera `HPX####` clip names in DaVinci Resolve (no Python required).
 
+**[Download the latest .zip release here](https://github.com/idaeasthesia/panasonic-p2-davinci-chronological-ingest/releases/latest)** — extract both files into the same folder and double-click `Sync_P2_for_DaVinci.bat`.
+
 ## Setup Rules
 
 * **Keep files together:** Extract `Sync_P2_for_DaVinci.bat` and `p2_davinci_ingest_sync.ps1` into the **same folder**.
