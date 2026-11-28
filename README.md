@@ -6,16 +6,18 @@ Zero-install Windows 10/11 utility that syncs P2 `.MXF` capture dates and restor
 
 **[Full Printable SOP & Premiere Pro Guide (Google Doc)](https://docs.google.com/document/d/1LUi1mCmVf0tU_9PrBjT0hI3eTU8p7A64mLmUfkZgIpE/edit?usp=sharing)** — includes in-camera `TYPE 2` setup, DaVinci Resolve CSV settings, and Premiere Pro Media Browser steps.
 
-NOTE: YOUR CAMERA NEEDS TO HAVE THE SETUP PREREQUISITES OUTLINED IN THE GOOGLE DOC ABOVE BEFORE RUNNING THE SCRIPT FOR IT TO WORK.
+> [!IMPORTANT]
+> Your camera must have the setup prerequisites outlined in the Google Doc above configured before recording, or the script will not work as expected.
 
 ## Camera Compatibility
 
 * **Verified & Tested:** Panasonic **AG-HPX173** (HPX170/171 series) on Series E P2 cards (`1280x720 25p`, 4-ch LPCM).
-* **Expected Compatible (Standard OP-Atom P2):** Any Panasonic P2 camcorder recording standard OP-Atom media into `CONTENTS/CLIP/*.XML` and `CONTENTS/VIDEO/*.MXF` (including **AG-HVX200 / HVX200A**, **AG-HPX250**, **AG-HPX300 / 370**, and **AG-HPX500 / 500MC**). Menu paths for `REC META DATA` vary by body.
+* **Expected Compatible (Standard OP-Atom P2):** Any Panasonic P2 camcorder recording standard OP-Atom media into `CONTENTS\CLIP\*.XML` and `CONTENTS\VIDEO\*.MXF` (including **AG-HVX200 / HVX200A**, **AG-HPX250**, **AG-HPX300 / 370**, and **AG-HPX500 / 500MC**). Menu paths for `REC META DATA` vary by body.
 
 ### Known Caveats
+
 * **AG-HVX200 / Older P2 Models:** Older bodies without an in-camera auto-incrementing `USER CLIP NAME: TYPE 2` counter still sort chronologically by XML `CreationDate`; the `Shot` column automatically falls back to `Clip_0001`, `Clip_0002`, etc.
-* **Newer microP2 / `AVCLIP` Modes (Not Supported):** Cameras recording OP1b / AVC-LongG into `CONTENTS/AVCLIP/` instead of `CONTENTS/VIDEO/` (e.g., AJ-PX270/380, AG-CX10 in P2 mode) are skipped by this tool.
+* **Newer microP2 / `AVCLIP` Modes (Not Supported):** Cameras recording OP1b / AVC-LongG into `CONTENTS\AVCLIP\` instead of `CONTENTS\VIDEO\` (e.g., AJ-PX270/380, AG-CX10 in P2 mode) are skipped by this tool.
 * **4GB FAT32 Spanned Clips:** Long continuous takes split across 4GB `.MXF` segments are sorted and timestamped chronologically per segment.
 
 ## Setup Rules
